@@ -1,3 +1,6 @@
-class library:
-    def __init__(self,books,):
-        self._books = books
+from book import Book
+from reader import Reader
+class Library:
+    def __init__(self):
+        self._books = []
+        self._reader = []
