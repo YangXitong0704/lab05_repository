@@ -9,12 +9,12 @@ class Book:
         self._total = total
         self._available = available
     def purchase(self,add_number):
-        if add_number <= 0:
+        if not isinstance(add_number,int) or add_number <= 0:
             raise ValueError("The purchase amount must be positive.")
         self._available += add_number
         self._total += add_number
     def discard(self,remove_number):
-        if remove_number <= 0:
+        if not isinstance(remove_number,int) or remove_number <= 0:
             raise ValueError("The discard amount must be positive.")
         if remove_number > self._available:
             raise ValueError("The discard amount cannot be greater than available amount.")
@@ -31,6 +31,11 @@ class Book:
     @property
     def book_id(self):
         return self._book_id
+    @book_id.setter
+    def book_id(self,value):
+        if not isinstance(value,str) or len(value.strip()) == 0:
+            raise ValueError("The book id must be a non-empty string.")
+        self._book_id = value.strip()
     @property
     def name(self):
         return self._name
@@ -52,6 +57,13 @@ class Book:
     @property
     def available(self):
         return self._available
+    @property
+    def borrowed_book(self):
+        return self._total - self._available
+    @property
+    def can_borrow(self):
+        return self._available > 0
+
     def __str__(self):
         return(f"Book(\n"
                f"Bid: {self._book_id}\n"
