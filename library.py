@@ -30,3 +30,6 @@ class Library:
         for book in self._book:
             count += book.borrowed
         return count
+
+    def add_book(self, book: Book):
+        self._book.append(book)
