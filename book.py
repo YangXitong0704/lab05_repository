@@ -28,21 +28,29 @@ class Book:
         if self._available >=self._total:
             raise ValueError("All copies are already on the shelf,no need to return.")
         self._available += 1
-    def get_book_id(self):
+    @property
+    def book_id(self):
         return self._book_id
-    def get_name(self):
+    @property
+    def name(self):
         return self._name
-    def get_author(self):
+    @property
+    def author(self):
         return self._author
-    def get_press(self):
+    @property
+    def press(self):
         return self._press
-    def get_year(self):
+    @property
+    def year(self):
         return self._year
-    def get_category(self):
+    @property
+    def category(self):
         return self._category
-    def get_total(self):
+    @property
+    def total(self):
         return self._total
-    def get_available(self):
+    @property
+    def available(self):
         return self._available
     def __str__(self):
         return(f"Book(\n"
@@ -55,4 +63,3 @@ class Book:
                f"Total: {self._total}\n"
                f"Available: {self._available}\n"
                f")")
-    
