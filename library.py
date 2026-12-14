@@ -1,7 +1,7 @@
 from book import Book
 from reader import Reader
 class Library:
-    def __init__(self):
+    def __init__(self, name="library"):
         self._book = []
         self._reader = []
 
@@ -14,4 +14,19 @@ class Library:
         return self._reader
 
     @property
-    def total
+    def total_kinds(self):
+        return len(self._book)
+
+    @property
+    def total_copies(self):
+        count = 0
+        for book in self._book:
+            count +=  book.total
+        return count
+
+    @property
+    def total_borrowed(self):
+        count = 0
+        for book in self._book:
+            count += book.borrowed
+        return count
