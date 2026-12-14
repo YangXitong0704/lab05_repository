@@ -55,5 +55,10 @@ class Reader:
             raise ValueError(f"读者{self.name}已借阅过这本书，不可重复借阅。")
         if self.limit:
             raise ValueError(f"读者{self.name}已达到借书上限{self._max}本，不可再借阅。")
+        self._borrowed_list.append(book_a)
 
-
+    def return_book(self,book_a):
+        if book_a not in self._borrowed_list:
+            raise ValueError(f"读者{self.name}没有借阅该本书，无法归还。")
+        self._borrowed_list.remove(book_a)
+        
