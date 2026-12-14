@@ -32,4 +32,17 @@ class Library:
         return count
 
     def add_book(self, book: Book):
-        self._book.append(book)
+        for b in self._book:
+            if b.isbn == book.isbn:
+                raise ValueError
+            self._book.append(book)
+
+    def add_reader(self, reader: Reader):
+        self._reader.append(reader)
+
+    def find_book_by_id(self, book_id):
+        for b in self._book:
+            if b.book_id == book_id:
+                return b
+        return None
+    
