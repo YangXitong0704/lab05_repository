@@ -22,3 +22,23 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def read_int(prompt):
+    while True:
+        raw=input(prompt).strip()
+        try:
+            return int(raw)
+        except ValueError:
+            print("[ERROR]try again")
+
+def main():
+    library = Library("Library")
+    while True:
+        show_menu()
+        choice = read_int("Enter your choice: ")
+        if choice == 10:
+            print("Program exited")
+            break
+        else:
+            print("your choice:",choice)
+
