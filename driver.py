@@ -138,15 +138,26 @@ def find_book(library):
         fail("Book not found")
         return
 
+def edit_book(library):
+    print("\n--- Edit Book ---")
+    bid= read_int("Book id: ")
+    book= library.find_book(bid)
+    if not book:
+        fail("Book not found")
+        return
+    title= read_text("Title: ")
+    book.set_title(title)
+    ok("Book edited")
 
-
-        
-
-
-
-
-
-
+def delete_book(library):
+    print("\n--- Delete Book ---")
+    bid= read_int("Book id: ")
+    book= library.find_book(bid)
+    if not book:
+        fail("Book not found")
+        return
+    library.delete_book(bid)
+    ok("Book deleted")
 
 
 
