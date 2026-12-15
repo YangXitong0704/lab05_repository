@@ -28,7 +28,7 @@ def read_int(prompt):
 
 
 def main():
-    library = Library("Library")
+    library = Library()
     while True:
         show_menu()
         choice = read_int("Enter your choice: ")
@@ -149,8 +149,8 @@ def edit_book(library):
     if not book:
         fail("Book not found")
         return
-    title = read_text("Title: ")
-    book.set_title(title)
+    year = read_int("New year: ")
+    book.year = year
     ok("Book edited")
 
 
@@ -161,12 +161,13 @@ def delete_book(library):
     if not book:
         fail("Book not found")
         return
-    library.delete_book(bid)
+    library.book.remove(book)
     ok("Book deleted")
 
 
 if __name__ == "__main__":
     main()
+
 
 
 
