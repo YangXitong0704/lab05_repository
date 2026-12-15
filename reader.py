@@ -61,4 +61,14 @@ class Reader:
         if book_a not in self._borrowed_list:
             raise ValueError(f"读者{self.name}没有借阅该本书，无法归还。")
         self._borrowed_list.remove(book_a)
-        
+
+    def show_borrowed(self):
+        if not self._borrowed_list:
+            print(f"{self.name}没有借阅图书。")
+            return
+        print(f"\n{self.name}的借阅列表：")
+        for idx, book in enumerate(self._borrowed_list,1):
+            print(f"{idx},{book}")
+
+    def __str__(self):
+        return f"readerID:{self.reader_id},name{self.name},type{self._reader_type}"
