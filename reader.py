@@ -1,3 +1,4 @@
+from book import Book
 class Reader:
     def __init__(self, reader_id, name, reader_type):
         self.reader_id = reader_id
@@ -29,10 +30,11 @@ class Reader:
 
     @name.setter
     def name(self, value):
-        if not isinstance(value, str):
-            raise TypeError("Reader name must be a string.")
-        if not str(value).strip():
-            raise ValueError("Name cannot be empty.")
+       if not isinstance(value, str):
+           raise TypeError("Reader name must be string.")
+       if not value.strip():
+            raise ValueError("Reader name must not be empty.")
+       self._name = value
 
     @property
     def reader_type(self):
