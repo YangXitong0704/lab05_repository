@@ -4,12 +4,6 @@ class Reader:
         self.reader_id = reader_id
         self.name = name
         self._reader_type = reader_type
-        if reader_type == "teacher":
-            self._max = 10
-        elif reader_type == "student":
-            self._max = 5
-        else:
-            raise TypeError("Reader type must be student or teacher.")
         self._borrowed_list = []
 
     @property
@@ -19,14 +13,14 @@ class Reader:
     @reader_id.setter
     def reader_id(self, value):
         if not isinstance(value, str):
-            raise TypeError("Reader id must be a string.")
+            raise TypeError("Reader ID must be a string.")
         if not str(value).strip():
             raise ValueError("Reader ID cannot be empty.")
         self._reader_id = value
 
     @property
     def name(self):
-        return self.name
+        return self._name
 
     @name.setter
     def name(self, value):
@@ -39,6 +33,17 @@ class Reader:
     @property
     def reader_type(self):
         return self._reader_type
+
+    @reader_type.setter
+    def reader_type(self, value):
+        t = value.lower()
+        if t == "teacher":
+            self._max = 10
+        elif t == "student":
+            self._max = 5
+        else:
+            raise ValueError(f"Reader type must be teacher or student.")
+        self._reader_type = t
 
     @property
     def max(self):
@@ -81,6 +86,6 @@ class Reader:
     def __str__(self):
         return (
             f"ReaderID:{self.reader_id}\n"
-            f"Name{self.name}\n"
-            f"Type{self._reader_type}\n"
+            f"Name:{self.name}\n"
+            f"Type:{self._reader_type}\n"
             f"Borrowed count:{self.count_borrowed_list}")
