@@ -28,7 +28,7 @@ class Library:
     def total_borrowed(self):
         count = 0
         for book in self._book:
-            count += book.borrowed
+            count += book._total - book._available
         return count
 
     def add_book(self, book):
@@ -40,12 +40,6 @@ class Library:
     def find_book_by_id(self, book_id):
         for b in self._book:
             if b.book_id == book_id:
-                return b
-        return None
-
-    def find_book_by_isbn(self, isbn):
-        for b in self._book:
-            if b.isbn == isbn:
                 return b
         return None
 
