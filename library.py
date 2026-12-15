@@ -1,7 +1,7 @@
 from book import Book
 from reader import Reader
 class Library:
-    def __init__(self, name="library"):
+    def __init__(self):
         self._book = []
         self._reader = []
 
@@ -47,20 +47,20 @@ class Library:
         for b in self._book:
             if b.isbn == isbn:
                 return b
-            return None
+        return None
 
     def find_book_by_name(self, name):
         result = []
         for b in self._book:
             if name in b.name:
                 result.append(b)
-            return result
+        return result
 
     def find_reader_by_id(self, reader_id):
         for r in self._reader:
             if r.reader_id == reader_id:
                 return r
-            return None
+        return None
 
     def borrow_book(self, reader_id, book_id):
         reader = self.find_reader_by_id(reader_id)
@@ -101,7 +101,6 @@ class Library:
 
     def __str__(self):
         return (
-            f"[{self.name}]\n"
             f"Book kinds: {self.total_kinds}\n"
             f"Book copies: {self.total_copies}\n"
             f"Book borrowed: {self.total_borrowed}\n"
