@@ -12,9 +12,9 @@ def show_menu():
     print(LINE)
     print(" 1. Add Book           2. Add Reader")
     print(" 3. Borrow Book        4. Return Book")
-    print(" 5. Search Books       6. Search Readers")
-    print(" 7. Statistics         8. Edit Book")
-    print(" 9. Delete Book        10. Exit")
+    print(" 5. List Books         6. Find Book")
+    print(" 7. Edit Book          8. Delete Book")
+    print(" 0. Exit")
     print(LINE)
 
 def main():
@@ -44,7 +44,7 @@ def main():
             borrow_book(library)
         elif choice == 4:
             return_book(library)
-        if choice == 10:
+        if choice == 0:
             print("Program exited")
             break
         else:
@@ -119,7 +119,32 @@ def return_book(library):
     library.return_book(bid)
     ok("Book returned")
 
-    
+def list_book(library):
+    books = library.get_all_books()
+    print("\n--- List Books ---")
+    print("Books:"+str(len(books)))
+    if not books:
+        fail("No books found")
+        return
+    for i,book in enumerate(books,1):
+        print(f"{i}.{book}")
+
+def find_book(library):
+    bid = read_int("Book id: ")
+    book= library.find_book(bid)
+    if book:
+        print("Book found:",book)
+    else:
+        fail("Book not found")
+        return
+
+
+
+        
+
+
+
+
 
 
 
