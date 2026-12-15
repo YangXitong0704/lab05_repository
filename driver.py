@@ -75,5 +75,48 @@ def add_book(library):
 
     ok("Book added")
 
+def add_reader(library):
+    print("\n--- Add Reader ---")
+    rid= read_int("Reader id: ")
+    name = read_text("Name: ")
+    library.add_reader(rid, name)
+    ok("Reader added")
+
+def borrow_book(library):
+    print("\n--- Borrow Book ---")
+    bid= read_int("Book id: ")
+    rid= read_int("Reader id: ")
+    book= library.find_book(bid)
+    if not book:
+        fail("Book not found")
+        return
+    reader = library.find_reader(rid)
+    if not reader:
+        fail("Reader not found")
+        return
+    if book.borrowed==True:
+        fail("Book already borrowed")
+        return
+    library.borrow_book(bid,rid)
+    ok("Book borrowed")
+
+def return_book(library):
+    print("\n--- Return Book ---")
+    bid= read_int("Book id: ")
+    book= library.find_book(bid)
+    if not book:
+        fail("Book not found")
+        return
+    if not book.borrowed:
+        fail("Book not borrowed")
+        return
+    library.return_book(bid)
+    ok("Book returned")
+
+    
+
+
+
+
 
 
