@@ -104,33 +104,22 @@ def borrow_book(library):
     print("\n--- Borrow Book ---")
     bid = read_text("Book id: ")
     rid = read_text("Reader id: ")
-    book = library.find_book_by_id(bid)
-    if not book:
-        fail("Book not found")
-        return
-    reader = library.find_reader_by_id(rid)
-    if not reader:
-        fail("Reader not found")
-        return
-    if book.borrowed == True:
-        fail("Book already borrowed")
-        return
-    library.borrow_book(bid, rid)
-    ok("Book borrowed")
+    try:
+        library.borrow_book(rid, bid)
+        ok("Book borrowed")
+    except ValueError as e:
+        fail(str(e))
 
 
 def return_book(library):
     print("\n--- Return Book ---")
     bid = read_text("Book id: ")
-    book = library.find_book_by_id(bid)
-    if not book:
-        fail("Book not found")
-        return
-    if not book.borrowed:
-        fail("Book not borrowed")
-        return
-    library.return_book(bid)
-    ok("Book returned")
+    rid = read_text("Reader id: ")
+    try:
+        library.return_book(rid, bid)
+        ok("Book returned")
+    except ValueError as e:
+        fail(str(e))
 
 
 def list_books(library):
