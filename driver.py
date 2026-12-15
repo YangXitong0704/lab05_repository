@@ -36,6 +36,8 @@ def main():
     while True:
         show_menu()
         choice = read_int("Enter your choice: ")
+        if choice == 1:
+            add_book(library)
         if choice == 10:
             print("Program exited")
             break
@@ -72,6 +74,6 @@ def add_book(library):
     library.add_book(bid, title, author)
 
     ok("Book added")
-    
+
 
 
