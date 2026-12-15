@@ -80,9 +80,13 @@ def add_book(library):
         fail("Book already used")
         return
 
-    title = read_text("Title: ")
+    name = read_text("Book name: ")
     author = read_text("Author: ")
-    library.add_book(bid, title, author)
+    press = read_text("Press: ")
+    year = read_int("Year: ")
+    category = read_text("Category: ")
+    total = read_int("Total copies: ")
+    library.add_book(Book(bid, name, author, press, year, category, total, total))
 
     ok("Book added")
 
@@ -91,7 +95,8 @@ def add_reader(library):
     print("\n--- Add Reader ---")
     rid = read_text("Reader id: ")
     name = read_text("Name: ")
-    library.add_reader(rid, name)
+    rtype = read_text("Type (student/teacher): ")
+    library.add_reader(Reader(rid, name, rtype))
     ok("Reader added")
 
 
@@ -138,9 +143,10 @@ def list_books(library):
     for i, book in enumerate(books, 1):
         print(f"{i}. {book.book_id}  {book.name}  {book.author}  available:{book.available}")
 
+
 def find_book(library):
-    bid= read_text("Book id: ")
-    book= library.find_book_by_id(bid)
+    bid = read_text("Book id: ")
+    book = library.find_book_by_id(bid)
     if book:
         print("Book found:", book)
     else:
@@ -172,6 +178,7 @@ def delete_book(library):
 
 if __name__ == "__main__":
     main()
+
 
 
 
