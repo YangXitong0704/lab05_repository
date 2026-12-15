@@ -39,13 +39,13 @@ def main():
         elif choice == 4:
             return_book(library)
         elif choice == 5:
-            list_books(library)
+            list_book(library)
         elif choice == 6:
             find_book(library)
         elif choice == 7:
             edit_book(library)
         elif choice == 8:
-            delete_book(library
+            delete_book(library)
         elif choice == 0:
             print("Program exited")
             break
@@ -148,7 +148,7 @@ def edit_book(library):
     book.set_title(title)
     ok("Book edited")
 
-def delete_book(library):
+def delete_books(library):
     print("\n--- Delete Book ---")
     bid= read_int("Book id: ")
     book= library.find_book(bid)
