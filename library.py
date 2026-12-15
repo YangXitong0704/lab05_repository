@@ -31,13 +31,10 @@ class Library:
             count += book.borrowed
         return count
 
-    def add_book(self, book: Book):
-        for b in self._book:
-            if b.isbn == book.isbn:
-                raise ValueError
+    def add_book(self, book):
             self._book.append(book)
 
-    def add_reader(self, reader: Reader):
+    def add_reader(self, reader):
         self._reader.append(reader)
 
     def find_book_by_id(self, book_id):
@@ -56,7 +53,7 @@ class Library:
         result = []
         for b in self._book:
             if name in b.name:
-                return.append(b)
+                result.append(b)
             return result
 
     def find_reader_by_id(self, reader_id):
@@ -68,6 +65,48 @@ class Library:
     def borrow_book(self, reader_id, book_id):
         reader = self.find_reader_by_id(reader_id)
         book = self.find_book_by_id(book_id)
+
+        if book is None:
+             raise ValueError("Book not found")
+
+        if reader is None:
+             raise ValueError("Reader not found")
+
+        reader.borrow_book(book)
+
+    def return_book(self, reader_id, book_id):
+        reader = self.find_reader_by_id(reader_id)
+        book = self.find_book_by_id(book_id)
+
+        if book is None:
+            raise ValueError("Book not found")
+        if reader is None:
+            raise ValueError("Reader not found")
+
+        reader.return_book(book)
+
+    def show_all_books(self):
+        if len(self._book) == 0:
+            print("No books found")
+            return
+        for b in self._book:
+            print(b)
+
+    def show_all_readers(self):
+        if len(self._reader) == 0:
+            print("No readers found")
+            return
+        for r in self._reader:
+            print(r)
+
+    def __str__(self):
+        return (
+            f"[{self.name}]\n"
+            f"Book kinds: {self.total_kinds}\n"
+            f"Book copies: {self.total_copies}\n"
+            f"Book borrowed: {self.total_borrowed}\n"
+            f"Reader count: {len(self._reader)}\n"
+        )
 
 
 
