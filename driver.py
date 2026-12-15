@@ -17,12 +17,6 @@ def show_menu():
     print(" 0. Exit")
     print(LINE)
 
-def main():
-    show_menu()
-
-if __name__ == "__main__":
-    main()
-
 def read_int(prompt):
     while True:
         raw=input(prompt).strip()
@@ -44,20 +38,25 @@ def main():
             borrow_book(library)
         elif choice == 4:
             return_book(library)
-        if choice == 0:
+        elif choice == 5:
+            list_books(library)
+        elif choice == 6:
+            find_book(library)
+        elif choice == 7:
+            edit_book(library)
+        elif choice == 8:
+            delete_book(library
+        elif choice == 0:
             print("Program exited")
             break
         else:
-            print("your choice:",choice)
-
-if __name__ == "__main__":
-    main()
+            fail("No such option")
 
 def ok(msg):
-    print("OK"+msg)
+    print("[OK]"+msg)
 
 def fail(msg):
-    print("FAIL"+msg)
+    print("[FAIL]"+msg)
 
 def read_text(prompt):
     while True:
@@ -158,6 +157,10 @@ def delete_book(library):
         return
     library.delete_book(bid)
     ok("Book deleted")
+
+if __name__ == "__main__":
+    main()
+
 
 
 
