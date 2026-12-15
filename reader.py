@@ -1,3 +1,4 @@
+from book import Book
 class Reader:
     def __init__(self, reader_id, name, reader_type):
         self.reader_id = reader_id
