@@ -38,6 +38,12 @@ def main():
         choice = read_int("Enter your choice: ")
         if choice == 1:
             add_book(library)
+        elif choice == 2:
+            add_reader(library)
+        elif choice == 3:
+            borrow_book(library)
+        elif choice == 4:
+            return_book(library)
         if choice == 10:
             print("Program exited")
             break
