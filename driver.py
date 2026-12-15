@@ -42,3 +42,36 @@ def main():
         else:
             print("your choice:",choice)
 
+if __name__ == "__main__":
+    main()
+
+def ok(msg):
+    print("OK"+msg)
+
+def fail(msg):
+    print("FAIL"+msg)
+
+def read_text(prompt):
+    while True:
+        raw=input(prompt).strip()
+        if raw:
+            return raw
+        else:
+            print("[ERROR]try again")
+
+def add_book(library):
+    print("\n--- Add Book ---")  # \n 是换行，和上面的菜单分开
+    bid= read_int("Book id: ")
+
+    if library.find_book(bid):
+        fail("Book already used")
+        return
+
+    title= read_text("Title: ")
+    author= read_text("Author: ")
+    library.add_book(bid, title, author)
+
+    ok("Book added")
+    
+
+
