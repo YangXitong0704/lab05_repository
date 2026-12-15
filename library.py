@@ -45,4 +45,30 @@ class Library:
             if b.book_id == book_id:
                 return b
         return None
-    
+
+    def find_book_by_isbn(self, isbn):
+        for b in self._book:
+            if b.isbn == isbn:
+                return b
+            return None
+
+    def find_book_by_name(self, name):
+        result = []
+        for b in self._book:
+            if name in b.name:
+                return.append(b)
+            return result
+
+    def find_reader_by_id(self, reader_id):
+        for r in self._reader:
+            if r.reader_id == reader_id:
+                return r
+            return None
+
+    def borrow_book(self, reader_id, book_id):
+        reader = self.find_reader_by_id(reader_id)
+        book = self.find_book_by_id(book_id)
+
+
+
+
