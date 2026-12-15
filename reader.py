@@ -28,8 +28,11 @@ class Reader:
 
     @name.setter
     def name(self, value):
-        if not str(value).strip():
-            raise ValueError("姓名不能为空。")
+       if not isinstance(value, str):
+           raise TypeError("Reader name must be string.")
+       if not value.strip():
+            raise ValueError("Reader name must not be empty.")
+       self._name = value
 
     @property
     def reader_type(self):
