@@ -8,7 +8,7 @@ class Reader:
         elif reader_type == "student":
             self._max = 5
         else:
-            raise TypeError("读者类型只能是“student”或“teacher”。")
+            raise TypeError("Reader type must be student or teacher.")
         self._borrowed_list = []
 
     @property
@@ -17,8 +17,10 @@ class Reader:
 
     @reader_id.setter
     def reader_id(self, value):
+        if not isinstance(value, str):
+            raise TypeError("Reader id must be a string.")
         if not str(value).strip():
-            raise ValueError("编号不能为空。")
+            raise ValueError("Reader ID cannot be empty.")
         self._reader_id = value
 
     @property
@@ -27,8 +29,10 @@ class Reader:
 
     @name.setter
     def name(self, value):
+        if not isinstance(value, str):
+            raise TypeError("Reader name must be a string.")
         if not str(value).strip():
-            raise ValueError("姓名不能为空。")
+            raise ValueError("Name cannot be empty.")
 
     @property
     def reader_type(self):
@@ -47,28 +51,34 @@ class Reader:
         return len(self._borrowed_list)
 
     @property
-    def limit(self):
+    def is_reach_limit(self):
         return self.count_borrowed_list >= self._max
 
     def borrow_book(self,book_a):
         if book_a in self._borrowed_list:
-            raise ValueError(f"读者{self.name}已借阅过这本书，不可重复借阅。")
-        if self.limit:
-            raise ValueError(f"读者{self.name}已达到借书上限{self._max}本，不可再借阅。")
+            raise ValueError(f"Reader {self.name} has already borrowed this book. Cannot borrow again.")
+        if self.is_reach_limit:
+            raise ValueError(f"Reader {self.name} has reached the borrowing limit of {self._max}. Cannot borrow more.")
+        book_a.borrow_book()
         self._borrowed_list.append(book_a)
 
     def return_book(self,book_a):
         if book_a not in self._borrowed_list:
-            raise ValueError(f"读者{self.name}没有借阅该本书，无法归还。")
+            raise ValueError(f"Reader {self.name} has not borrowed this book. Return failed.")
+        book_a.return_book()
         self._borrowed_list.remove(book_a)
 
     def show_borrowed(self):
         if not self._borrowed_list:
-            print(f"{self.name}没有借阅图书。")
+            print(f"{self.name} has not borrowed any books.")
             return
-        print(f"\n{self.name}的借阅列表：")
+        print(f"\n{self.name}'s borrowed list:")
         for idx, book in enumerate(self._borrowed_list,1):
             print(f"{idx},{book}")
 
     def __str__(self):
-        return f"readerID:{self.reader_id},name{self.name},type{self._reader_type}"
+        return (
+            f"ReaderID:{self.reader_id}\n"
+            f"Name{self.name}\n"
+            f"Type{self._reader_type}\n"
+            f"Borrowed count:{self.count_borrowed_list}")
