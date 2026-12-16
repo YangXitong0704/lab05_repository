@@ -61,7 +61,7 @@ class Reader:
     def is_reach_limit(self):
         return self.count_borrowed_list >= self._max
 
-    def borrow_book(self,book_a):
+    def borrow_book(self,book_a:Book):
         if book_a in self._borrowed_list:
             raise ValueError(f"Reader {self.name} has already borrowed this book. Cannot borrow again.")
         if self.is_reach_limit:
@@ -69,7 +69,7 @@ class Reader:
         book_a.borrow_book()
         self._borrowed_list.append(book_a)
 
-    def return_book(self,book_a):
+    def return_book(self,book_a:Book):
         if book_a not in self._borrowed_list:
             raise ValueError(f"Reader {self.name} has not borrowed this book. Return failed.")
         book_a.return_book()
