@@ -3,7 +3,7 @@ class Reader:
     def __init__(self, reader_id, name, reader_type):
         self.reader_id = reader_id
         self.name = name
-        self._reader_type = reader_type
+        self.reader_type = reader_type
         self._borrowed_list = []
 
     @property
