@@ -4,7 +4,6 @@ from library import Library
 
 LINE = "-" * 50
 
-
 def show_menu():
     print()
     print(LINE)
@@ -17,7 +16,6 @@ def show_menu():
     print(" 0. Exit")
     print(LINE)
 
-
 def read_int(prompt):
     while True:
         raw = input(prompt).strip()
@@ -25,7 +23,103 @@ def read_int(prompt):
             return int(raw)
         except ValueError:
             print("[ERROR]try again")
+def read_text(prompt):
+    while True:
+        raw = input(prompt).strip()
+        if raw:
+            return raw
+        else:
+            print("[ERROR]try again")
 
+def ok(msg):
+    print("[OK]" + msg)
+
+def fail(msg):
+    print("[FAIL]" + msg)
+
+def add_book(library):
+    print("\n--- Add Book ---")
+    bid = read_text("Book id: ")
+    name = read_text("Book name: ")
+    author = read_text("Author: ")
+    press = read_text("Press: ")
+    year = read_int("Year: ")
+    category = read_text("Category: ")
+    total = read_int("Total copies: ")
+    try:
+        library.add_book(Book(bid, name, author, press, year, category, total, total))
+        ok("Book added")
+    except ValueError as e:
+        fail(str(e))
+
+def add_reader(library):
+    print("\n--- Add Reader ---")
+    rid = read_text("Reader id: ")
+    name = read_text("Name: ")
+    rtype = read_text("Type (student/teacher): ")
+    try:
+        library.add_reader(Reader(rid, name, rtype))
+        ok("Reader added")
+    except ValueError as e:
+        fail(str(e))
+
+def borrow_book(library):
+    print("\n--- Borrow Book ---")
+    bid = read_text("Book id: ")
+    rid = read_text("Reader id: ")
+    try:
+        library.borrow_book(rid, bid)
+        ok("Book borrowed")
+    except ValueError as e:
+        fail(str(e))
+
+def return_book(library):
+    print("\n--- Return Book ---")
+    bid = read_text("Book id: ")
+    rid = read_text("Reader id: ")
+    try:
+        library.return_book(rid, bid)
+        ok("Book returned")
+    except ValueError as e:
+        fail(str(e))
+
+def list_books(library):
+    books = library.book
+    print("\n--- List Books ---")
+    print("Books:" + str(len(books)))
+    if not books:
+        fail("No books found")
+        return
+    for i, book in enumerate(books, 1):
+        print(f"{i}. {book.book_id}  {book.name}  {book.author}  available:{book.available}")
+
+def find_book(library):
+    bid = read_text("Book id: ")
+    book = library.find_book_by_id(bid)
+    if book:
+        print("Book found:", book)
+    else:
+        fail("Book not found")
+
+def edit_book(library):
+    print("\n--- Edit Book ---")
+    bid = read_text("Book id: ")
+    book = library.find_book_by_id(bid)
+    if not book:
+        fail("Book not found")
+        return
+    year = read_int("New year: ")
+    book.year = year
+    ok("Book edited")
+
+def delete_book(library):
+    print("\n--- Delete Book ---")
+    bid = read_text("Book id: ")
+    try:
+        library.remove_book(bid)
+        ok("Book deleted")
+    except ValueError as e:
+        fail(str(e))
 
 def main():
     library = Library()
@@ -53,117 +147,6 @@ def main():
             break
         else:
             fail("No such option")
-
-
-def ok(msg):
-    print("[OK]" + msg)
-
-
-def fail(msg):
-    print("[FAIL]" + msg)
-
-
-def read_text(prompt):
-    while True:
-        raw = input(prompt).strip()
-        if raw:
-            return raw
-        else:
-            print("[ERROR]try again")
-
-
-def add_book(library):
-    print("\n--- Add Book ---")
-    bid = read_text("Book id: ")
-
-    if library.find_book_by_id(bid):
-        fail("Book already used")
-        return
-
-    name = read_text("Book name: ")
-    author = read_text("Author: ")
-    press = read_text("Press: ")
-    year = read_int("Year: ")
-    category = read_text("Category: ")
-    total = read_int("Total copies: ")
-    library.add_book(Book(bid, name, author, press, year, category, total, total))
-
-    ok("Book added")
-
-
-def add_reader(library):
-    print("\n--- Add Reader ---")
-    rid = read_text("Reader id: ")
-    name = read_text("Name: ")
-    rtype = read_text("Type (student/teacher): ")
-    library.add_reader(Reader(rid, name, rtype))
-    ok("Reader added")
-
-
-def borrow_book(library):
-    print("\n--- Borrow Book ---")
-    bid = read_text("Book id: ")
-    rid = read_text("Reader id: ")
-    try:
-        library.borrow_book(rid, bid)
-        ok("Book borrowed")
-    except ValueError as e:
-        fail(str(e))
-
-
-def return_book(library):
-    print("\n--- Return Book ---")
-    bid = read_text("Book id: ")
-    rid = read_text("Reader id: ")
-    try:
-        library.return_book(rid, bid)
-        ok("Book returned")
-    except ValueError as e:
-        fail(str(e))
-
-
-def list_books(library):
-    books = library.book
-    print("\n--- List Books ---")
-    print("Books:" + str(len(books)))
-    if not books:
-        fail("No books found")
-        return
-    for i, book in enumerate(books, 1):
-        print(f"{i}. {book.book_id}  {book.name}  {book.author}  available:{book.available}")
-
-
-def find_book(library):
-    bid = read_text("Book id: ")
-    book = library.find_book_by_id(bid)
-    if book:
-        print("Book found:", book)
-    else:
-        fail("Book not found")
-
-
-def edit_book(library):
-    print("\n--- Edit Book ---")
-    bid = read_text("Book id: ")
-    book = library.find_book_by_id(bid)
-    if not book:
-        fail("Book not found")
-        return
-    year = read_int("New year: ")
-    book.year = year
-    ok("Book edited")
-
-
-def delete_book(library):
-    print("\n--- Delete Book ---")
-    bid = read_text("Book id: ")
-    book = library.find_book_by_id(bid)
-    if not book:
-        fail("Book not found")
-        return
-    library.book.remove(book)
-    ok("Book deleted")
-
 
 if __name__ == "__main__":
     main()

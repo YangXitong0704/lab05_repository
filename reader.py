@@ -1,6 +1,6 @@
 from book import Book
 class Reader:
-    def __init__(self, reader_id, name, reader_type):
+    def __init__(self, reader_id:str, name:str, reader_type:str):
         self.reader_id = reader_id
         self.name = name
         self.reader_type = reader_type

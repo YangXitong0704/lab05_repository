@@ -1,5 +1,5 @@
 class Book:
-    def __init__(self,book_id,name,author,press,year,category,total,available):
+    def __init__(self,book_id:str,name:str,author:str,press:str,year:int,category:str,total:int,available:int):
         self.book_id = book_id
         self._name = name
         self._author = author

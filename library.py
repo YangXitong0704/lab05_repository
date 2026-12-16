@@ -36,14 +36,16 @@ class Library:
             raise ValueError(f"Book {book.book_id} already exists")
         self._book.append(book)
 
-    def remove_book(self, book):
-        if self.find_book_by_id(book.book_id) is None:
-            raise ValueError(f"Book {book.book_id}  not found, cannot remove")
+    def remove_book(self, book_id:str):
+        book = self.find_book_by_id(book_id)
+        if book is None:
+            raise ValueError(f"Book {book_id}  not found, cannot remove")
         self._book.remove(book)
 
-    def add_reader(self, reader):
-        if self.find_reader_by_id(reader.reader_id) is not None:
-            raise ValueError(f"Reader {reader.reader_id} already exists")
+    def add_reader(self, reader_id:str):
+        reader = self.find_reader_by_id(reader_id)
+        if reader is not None:
+            raise ValueError(f"Reader {reader_id} already exists")
         self._reader.append(reader)
 
     def remove_reader(self, reader):
@@ -51,7 +53,7 @@ class Library:
             raise ValueError(f"Reader {reader.reader_id} not found, cannot remove")
         self._reader.remove(reader)
 
-    def find_book_by_id(self, book_id:str):
+    def find_book_by_id(self, book_id:str) -> Book | None:
         for b in self._book:
             if b.book_id == book_id:
                 return b
@@ -64,7 +66,7 @@ class Library:
                 result.append(b)
         return result
 
-    def find_reader_by_id(self, reader_id:str):
+    def find_reader_by_id(self, reader_id:str) -> Reader | None:
         for r in self._reader:
             if r.reader_id == reader_id:
                 return r
