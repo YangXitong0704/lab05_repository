@@ -1,10 +1,10 @@
 class Book:
     def __init__(self,book_id,name,author,press,year,category,total,available):
-        self._book_id = book_id
+        self.book_id = book_id
         self._name = name
         self._author = author
         self._press = press
-        self._year = year
+        self.year = year
         self._category = category
         self._total = total
         self._available = available
@@ -28,6 +28,7 @@ class Book:
         if self._available <= 0:
             raise ValueError("The book cannot be borrowed")
         self._available -= 1
+        self._borrow_times += 1
 
     def return_book(self):
         if self._available >=self._total:
