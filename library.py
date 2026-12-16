@@ -7,11 +7,11 @@ class Library:
 
     @property
     def book(self):
-        return self._book
+        return self._book.copy()
 
     @property
     def reader(self):
-        return self._reader
+        return self._reader.copy()
 
     @property
     def total_kinds(self):
@@ -28,7 +28,7 @@ class Library:
     def total_borrowed(self):
         count = 0
         for book in self._book:
-            count += book._total - book._available
+            count += book.borrowed_count
         return count
 
     def add_book(self, book):
