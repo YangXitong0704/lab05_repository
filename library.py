@@ -35,11 +35,11 @@ class Library:
         if self.find_book_by_id(book.book_id) is not None:
             raise ValueError(f"Book {book.book_id} already exists")
         self._book.append(book)
-        
-    def remove_book(self, book_id):
-        if self.find_book_by_id(book_id) is not None:
-            raise ValueError(f"Book {book_id} already removed")
-        self._book.remove(book_id)
+
+    def remove_book(self, book):
+        if self.find_book_by_id(book.book_id) is None:
+            raise ValueError(f"Book {book.book_id}  not found, cannot remove")
+        self._book.remove(book)
 
     def add_reader(self, reader):
         if self.find_reader_by_id(reader.reader_id) is not None:
@@ -47,24 +47,24 @@ class Library:
         self._reader.append(reader)
 
     def remove_reader(self, reader):
-        if self.find_reader_by_id(reader.reader_id) is not None:
-            raise ValueError(f"Reader {reader.reader_id} already removed")
+        if self.find_reader_by_id(reader.reader_id) is None:
+            raise ValueError(f"Reader {reader.reader_id} not found, cannot remove")
         self._reader.remove(reader)
 
-    def find_book_by_id(self, book_id:Book):
+    def find_book_by_id(self, book_id:str):
         for b in self._book:
             if b.book_id == book_id:
                 return b
         return None
 
-    def find_book_by_name(self, name:str):
+    def find_book_by_name(self, name:str) :
         result = []
         for b in self._book:
             if name in b.name:
                 result.append(b)
         return result
 
-    def find_reader_by_id(self, reader_id:Reader):
+    def find_reader_by_id(self, reader_id:str):
         for r in self._reader:
             if r.reader_id == reader_id:
                 return r
@@ -73,24 +73,19 @@ class Library:
     def borrow_book(self, reader_id, book_id):
         reader = self.find_reader_by_id(reader_id)
         book = self.find_book_by_id(book_id)
-
         if book is None:
              raise ValueError("Book not found")
-
         if reader is None:
              raise ValueError("Reader not found")
-
         reader.borrow_book(book)
 
     def return_book(self, reader_id, book_id):
         reader = self.find_reader_by_id(reader_id)
         book = self.find_book_by_id(book_id)
-
         if book is None:
             raise ValueError("Book not found")
         if reader is None:
             raise ValueError("Reader not found")
-
         reader.return_book(book)
 
     def show_all_books(self):
