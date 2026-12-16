@@ -32,25 +32,39 @@ class Library:
         return count
 
     def add_book(self, book):
-            self._book.append(book)
+        if self.find_book_by_id(book.book_id) is not None:
+            raise ValueError(f"Book {book.book_id} already exists")
+        self._book.append(book)
+        
+    def remove_book(self, book_id):
+        if self.find_book_by_id(book_id) is not None:
+            raise ValueError(f"Book {book_id} already removed")
+        self._book.remove(book_id)
 
     def add_reader(self, reader):
+        if self.find_reader_by_id(reader.reader_id) is not None:
+            raise ValueError(f"Reader {reader.reader_id} already exists")
         self._reader.append(reader)
 
-    def find_book_by_id(self, book_id):
+    def remove_reader(self, reader):
+        if self.find_reader_by_id(reader.reader_id) is not None:
+            raise ValueError(f"Reader {reader.reader_id} already removed")
+        self._reader.remove(reader)
+
+    def find_book_by_id(self, book_id:Book):
         for b in self._book:
             if b.book_id == book_id:
                 return b
         return None
 
-    def find_book_by_name(self, name):
+    def find_book_by_name(self, name:str):
         result = []
         for b in self._book:
             if name in b.name:
                 result.append(b)
         return result
 
-    def find_reader_by_id(self, reader_id):
+    def find_reader_by_id(self, reader_id:Reader):
         for r in self._reader:
             if r.reader_id == reader_id:
                 return r
