@@ -13,6 +13,7 @@ def show_menu():
     print(" 3. Borrow Book        4. Return Book")
     print(" 5. List Books         6. Find Book")
     print(" 7. Edit Book          8. Delete Book")
+    print(" 9. Delete Reader      10. Find Book By Name(fuzzy search)")
     print(" 0. Exit")
     print(LINE)
 
@@ -121,6 +122,28 @@ def delete_book(library):
     except ValueError as e:
         fail(str(e))
 
+def delete_reader(library):
+    print("\n--- Delete Reader ---")
+    rid = read_text("Reader id: ")
+    try:
+        reader = library.find_reader_by_id(rid)
+        if reader is not None:
+            library.remove_reader(rid)
+            ok("Reader deleted")
+        else:
+            fail("Reader not found")
+    except ValueError as e:
+        fail(str(e))
+
+def find_book_by_name(library):
+    print("\n--- Find Book by name ---")
+    keyword = read_text(" Book name keyword: ")
+    result = library.find_book_by_name(keyword)
+    if not result:
+        fail("Book not found")
+    else:
+        print("Book found:", result)
+
 def main():
     library = Library()
     while True:
@@ -142,6 +165,10 @@ def main():
             edit_book(library)
         elif choice == 8:
             delete_book(library)
+        elif choice == 9:
+            delete_reader(library)
+        elif choice == 10:
+            find_book_by_name(library)
         elif choice == 0:
             print("Program exited")
             break
