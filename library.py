@@ -48,9 +48,10 @@ class Library:
             raise ValueError(f"Reader {reader.reader_id} already exists")
         self._reader.append(reader)
 
-    def remove_reader(self, reader):
-        if self.find_reader_by_id(reader.reader_id) is None:
-            raise ValueError(f"Reader {reader.reader_id} not found, cannot remove")
+    def remove_reader(self, reader_id:str):
+        reader = self.find_reader_by_id(reader_id)
+        if reader is None:
+            raise ValueError(f"Reader {reader_id} not found, cannot remove")
         self._reader.remove(reader)
 
     def find_book_by_id(self, book_id:str) -> Book | None:
