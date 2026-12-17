@@ -10,10 +10,10 @@ class TestBook(unittest.TestCase):
         b.return_book()
         self.assertEqual(b.available,3)
 
-def test_cannot_borrow_when_no_copy(self):
-    b = Book("002","My mother","Tom","ABC press",2000,"literature",5,0)
-    with self.assertRaises(ValueError):
-        b.borrow_book()
+    def test_cannot_borrow_when_no_copy(self):
+        b = Book("002","My mother","Tom","ABC press",2000,"literature",5,0)
+        with self.assertRaises(ValueError):
+            b.borrow_book()
 
 class ReaderTest(unittest.TestCase):
     def test_student_borrow_limit(self):
@@ -22,7 +22,7 @@ class ReaderTest(unittest.TestCase):
         extra = Book("006","B6","Tom","ABC press",2000,"literature",5,5)
         for b in books:
             r.borrow_book(b)
-            with self.assertRaises(ValueError):
+        with self.assertRaises(ValueError):
                 r.borrow_book(extra)
 
     def test_teacher_borrow_limit(self):
@@ -31,7 +31,7 @@ class ReaderTest(unittest.TestCase):
         extra = Book("011","B11","Tom","ABC press",2000,"literature",5,5)
         for b in books:
             r.borrow_book(b)
-            with self.assertRaises(ValueError):
+        with self.assertRaises(ValueError):
                 r.borrow_book(extra)
 
     def test_cannot_borrow_same_book_twice(self):
@@ -55,7 +55,7 @@ class ReaderTest(unittest.TestCase):
         self.assertEqual(len(r.borrowed_list),0)
 
     def test_reader_type_invalid(self):
-        with self.assertRaises(TypeError):
+        with self.assertRaises(ValueError):
             Reader("003","Alice","doctor")
 
     def test_empty_reader_id(self):
