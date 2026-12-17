@@ -62,8 +62,9 @@ class Library:
 
     def find_book_by_name(self, name:str) :
         result = []
+        keyword = name.lower()
         for b in self._book:
-            if name in b.name:
+            if keyword in b.name.lower():
                 result.append(b)
         return result
 

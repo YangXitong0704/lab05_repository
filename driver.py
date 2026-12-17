@@ -141,8 +141,10 @@ def find_book_by_name(library):
     result = library.find_book_by_name(keyword)
     if not result:
         fail("Book not found")
-    else:
-        print("Book found:", result)
+        return
+    print(f"Found {len(result)} books:")
+    for b in result:
+        print(f"{b.book_id}  {b.name}  {b.author}  available:{b.available}")
 
 def main():
     library = Library()
